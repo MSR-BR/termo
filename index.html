@@ -122,6 +122,40 @@
       font-weight: 600;
     }
 
+    .termo-quantum-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      max-width: 100%;
+      padding: 9px 14px;
+      border: 1px solid rgba(0, 75, 135, 0.18);
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--blue);
+      font-size: .84rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-decoration: none;
+    }
+
+    .termo-quantum-link svg {
+      width: 1em;
+      height: 1em;
+      flex: 0 0 auto;
+    }
+
+    .termo-quantum-link:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .termo-quantum-link:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
     .main-title {
       font-size: 34px;
       line-height: 1.15;
@@ -3686,6 +3720,13 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
+      .header-tools .termo-quantum-link {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
       .menu-launcher-row {
         padding: 14px 16px 0 16px;
       }
@@ -3879,6 +3920,11 @@
           <a href="mailto:?subject=Termodin%C3%A2mica%20para%20Estudantes%20de%20F%C3%ADsica&body=Veja%20este%20livro%20interativo%20de%20Termodin%C3%A2mica.%0Ahttps%3A%2F%2Ftermo.app.br%2F%3Fview%3Dchapters" class="termo-share-button termo-share-button--index index-back-button" data-termo-share-button="true" aria-label="Enviar esta página para outra pessoa">
             <i class="fa-solid fa-paper-plane"></i>
             <span>Enviar</span>
+          </a>
+          <a class="termo-quantum-link" href="https://quantummechanicsbook.app/" target="_blank" rel="noopener noreferrer" aria-label="QUANTUM — Livro interativo de mecânica quântica em inglês — abre em nova aba">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16M12 5C9 3 5 3 2 4v16c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z" /></svg>
+            <span>QUANTUM</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M10 14 21 3M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" /></svg>
           </a>
         </div>
       </div>
