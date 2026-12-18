@@ -50,10 +50,13 @@ Nota: a [Change 072 — aviso do pedido de registro do software](072-aviso-pedid
 | 061 | `061-exportacao-pdf-exercicios-com-matematica` | `gpt-6.1-sol / high` | `gpt-6.1-sol / xhigh` | publicada READY em 09/10/2026 (`8d8f0ad`); PDF, domínio e matemática verificados |
 | 062 | `062-privacidade-ga4-e-validacao-funil` | `gpt-6.1-sol / high` | `gpt-6.1-sol / xhigh` | publicada READY em 10/10/2026 (`f63a3e2`); ingestão GA4 e login real confirmados; `trk` em visualização de rota ainda pendente |
 | 063 | `063-privacidade-navegacao-ga4` | `gpt-6.1-sol / high` | `gpt-6.1-sol / xhigh` | código publicado READY em 10/10/2026 (`1996ced`); domínio e configuração pública verificados; login real, GA4 pós-publicação e indexação GSC pendentes |
+| 077 | `077-atividade-integrada-van-der-waals` | `gpt-6.2-sol / medium` | `gpt-6.2-sol / high` | atividade implementada e validada localmente; publicação e medição pós-publicação pendentes |
 
 Os documentos datados em `changes/` constituem o histórico anterior e não são
 renumerados. A busca pública já implementada localmente será reconciliada como
 Change 026, sem duplicar sua implementação.
+Antes da T077, a numeração foi conferida também no checkout canônico: há Changes
+até 076, incluindo documentos locais ainda não incorporados à branch publicada.
 
 ## Roteamento de modelos
 

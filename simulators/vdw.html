@@ -111,7 +111,7 @@
       padding:14px 16px;
       min-width:0;
     }
-    .meta-card strong{
+    .meta-card > strong{
       display:block;
       color:var(--brand);
       font-size:1rem;
@@ -138,6 +138,7 @@
       border-radius:8px;
       box-shadow:var(--shadow);
       padding:18px;
+      min-width:0;
     }
     .panel h2{
       margin:.1rem 0 .7rem;
@@ -146,6 +147,7 @@
     }
     .controls{
       display:grid;
+      grid-template-columns:minmax(0,1fr);
       gap:12px;
       font-size:1rem;
     }
@@ -183,6 +185,33 @@
     }
     .formula p{margin:.45rem 0}
     .small{font-size:.9rem; color:var(--muted)}
+    .activity-prompt{
+      background:#fffdf5;
+      border:1px solid #e4cf8b;
+      border-left:5px solid #b77908;
+      border-radius:8px;
+      padding:16px 18px;
+    }
+    .activity-prompt h2{margin:0 0 8px; color:#704a06; font-size:1.15rem}
+    .activity-prompt p{margin:0 0 10px}
+    .activity-prompt p:last-child{margin-bottom:0}
+    .preset-row{display:flex; gap:8px; flex-wrap:wrap}
+    .preset-row{min-width:0}
+    .preset-row button{
+      min-height:44px;
+      padding:8px 14px;
+      border:1px solid #8daed0;
+      border-radius:8px;
+      background:#f8fbff;
+      color:var(--brand);
+      font:inherit;
+      font-weight:750;
+      cursor:pointer;
+    }
+    .preset-row button[aria-pressed="true"]{background:var(--brand); color:#fff}
+    .maxwell-readout{margin:0; padding:10px 12px; border-radius:8px; background:#edf8f1; color:#145b32}
+    .activity-next{display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:16px 18px}
+    .activity-next p{margin:0; flex:1 1 260px}
 
     .legend{
       display:flex;
@@ -213,10 +242,12 @@
     .swatch.curva{background:var(--curve)}
     .swatch.spin{background:var(--spinodal); box-shadow:0 0 0 1px var(--spinodal)}
     .swatch.crit{width:9px; height:9px; border-radius:50%; background:var(--critical)}
+    .swatch.maxwell{background:var(--green)}
 
     #chartWrap{
       position:relative;
       width:100%;
+      min-width:0;
       aspect-ratio:16 / 10;
       min-height:360px;
     }
@@ -236,17 +267,22 @@
     .curve{fill:none; stroke:var(--curve); stroke-width:2.4}
     .spinodal{fill:none; stroke:var(--spinodal); stroke-width:2; stroke-dasharray:7 7}
     .critical{fill:var(--critical); stroke:#7c3f00; stroke-width:.8}
+    .maxwell-line{stroke:var(--green); stroke-width:3.2}
+    .maxwell-endpoint{fill:#fff; stroke:var(--green); stroke-width:2.5}
+    .mobile-chart-hint{display:none; margin:8px 0 0; color:var(--muted); font-size:.9rem}
 
     @media (max-width: 920px){
       .shell{width:min(100% - 20px, 1180px); margin:14px auto 24px}
       .meta-grid,
-      .sim-main{grid-template-columns:1fr}
+      .sim-main{grid-template-columns:minmax(0,1fr)}
       .header-actions{justify-content:flex-start}
       #chartWrap{min-height:300px}
     }
     @media (max-width: 560px){
       .panel{padding:14px}
-      #chartWrap{min-height:250px}
+      #chartWrap{height:416px; min-height:0; aspect-ratio:auto; overflow-x:auto; overflow-y:hidden}
+      #chartWrap svg{width:640px; height:416px; max-width:none}
+      .mobile-chart-hint{display:block}
     }
   </style>
 <script defer src="../assets/termo-analytics.js?v=20261102.1"></script>
@@ -277,7 +313,7 @@
         <div>
           <p class="eyebrow">S05 · Seção 4.5 · Simulador</p>
           <h1>Equação de Van der Waals</h1>
-          <p class="intro">Ajuste a temperatura reduzida <strong>t</strong> e observe a isoterma <em>p(v)</em> em variáveis reduzidas. A curva tracejada indica a espinodal, que delimita a perda de estabilidade mecânica da fase homogênea.</p>
+          <p class="intro">Ajuste a temperatura reduzida <strong>t</strong> e observe a isoterma <em>p(v)</em> em variáveis reduzidas. Abaixo da temperatura crítica, compare a espinodal tracejada com o patamar de coexistência calculado pela construção de Maxwell.</p>
         </div>
         <nav class="header-actions" aria-label="Navegação do simulador">
           <a class="action-link" href="../index.html?view=simulators">Simuladores</a>
@@ -301,12 +337,24 @@
       </div>
     </header>
 
+    <section class="activity-prompt" aria-labelledby="prediction-title">
+      <h2 id="prediction-title">1 · Faça sua previsão</h2>
+      <p>Como muda a isoterma ao passar de <strong>abaixo</strong> para <strong>acima</strong> da temperatura crítica? O que representa o segmento horizontal verde? Compare sua previsão antes de abrir a explicação.</p>
+      <details><summary>Conferir depois de explorar</summary><p>Para <strong>t &lt; 1</strong>, a isoterma de Van der Waals tem uma região de inclinação positiva. O patamar de Maxwell marca a pressão de coexistência líquido-vapor e substitui o trecho não percorrido no equilíbrio. Em <strong>t = 1</strong>, os dois volumes de coexistência se encontram no ponto crítico; acima dele não há esse patamar.</p></details>
+    </section>
+
     <div class="sim-main">
       <section class="panel controls">
         <h2>Controle</h2>
         <label for="t">Temperatura reduzida</label>
         <input id="t" type="range" min="0.85" max="1.4" step="0.01" value="0.90" aria-valuemin="0.85" aria-valuemax="1.4" aria-valuenow="0.90" />
         <div id="tVal" class="badge">t = 0.90</div>
+        <div class="preset-row" aria-label="Comparar temperaturas">
+          <button type="button" data-temperature="0.90" aria-pressed="true">Abaixo: 0,90</button>
+          <button type="button" data-temperature="1.00" aria-pressed="false">Crítica: 1,00</button>
+          <button type="button" data-temperature="1.10" aria-pressed="false">Acima: 1,10</button>
+        </div>
+        <p id="maxwellReadout" class="maxwell-readout" aria-live="polite"></p>
 
         <div class="formula">
           <p><strong>Equação reduzida:</strong></p>
@@ -319,24 +367,36 @@
         <div id="chartWrap">
           <svg id="svg" viewBox="0 0 800 520" aria-labelledby="title desc" role="img">
             <title id="title">Diagrama p por v do gás de Van der Waals</title>
-            <desc id="desc">Curva p(v) para uma temperatura reduzida ajustável, curva espinodal e ponto crítico.</desc>
+            <desc id="desc">Curva p(v) para uma temperatura reduzida ajustável; abaixo da temperatura crítica, espinodal e patamar horizontal de Maxwell entre os volumes do líquido e do vapor. O ponto crítico está em p = 1 e v = 1.</desc>
             <g id="grid" class="grid"></g>
             <g id="axes" class="axis"></g>
             <path id="spin" class="spinodal" />
             <path id="curve" class="curve" />
+            <g id="maxwellLayer">
+              <line id="maxwellLine" class="maxwell-line" />
+              <circle id="liquidPoint" class="maxwell-endpoint" r="5" />
+              <circle id="vaporPoint" class="maxwell-endpoint" r="5" />
+            </g>
             <circle id="cp" class="critical" r="4" />
           </svg>
         </div>
         <div class="legend">
           <span class="key"><span class="swatch curva"></span> isoterma p(v)</span>
-          <span class="key"><span class="swatch spin"></span> espinodal</span>
+          <span class="key"><span class="swatch spin"></span> espinodal (t &lt; 1)</span>
+          <span class="key"><span class="swatch maxwell"></span> patamar de Maxwell (t &lt; 1)</span>
           <span class="key"><span class="swatch crit"></span> ponto crítico</span>
         </div>
+        <p class="mobile-chart-hint">Deslize o gráfico para a direita para ver toda a isoterma.</p>
       </section>
     </div>
+    <section class="panel activity-next" aria-label="Próxima etapa da atividade">
+      <p><strong>2 · Entenda a construção.</strong> Compare o patamar com as áreas iguais e depois resolva a questão de interpretação.</p>
+      <a class="action-link" href="../slides/capitulo-04/page_13.html">Construção de Maxwell e exercício →</a>
+    </section>
   </main>
 
-  <script>
+  <script type="module">
+    import { maxwellCoexistence, reducedPressure } from '../assets/vdw-maxwell.mjs';
     const dateTag = document.getElementById('dateTag');
     dateTag.textContent = new Date().toLocaleDateString('pt-BR', {
       day:'2-digit', month:'long', year:'numeric'
@@ -355,6 +415,13 @@
     const pathCurve = document.getElementById('curve');
     const pathSpin = document.getElementById('spin');
     const cp = document.getElementById('cp');
+    const maxwellLayer = document.getElementById('maxwellLayer');
+    const maxwellLine = document.getElementById('maxwellLine');
+    const liquidPoint = document.getElementById('liquidPoint');
+    const vaporPoint = document.getElementById('vaporPoint');
+    const maxwellReadout = document.getElementById('maxwellReadout');
+    const temperatureInput = document.getElementById('t');
+    const presets = Array.from(document.querySelectorAll('[data-temperature]'));
 
     const W = 800, H = 520, m = {l:70, r:20, t:20, b:60};
     const inner = {x:m.l, y:m.t, w:W - m.l - m.r, h:H - m.t - m.b};
@@ -436,7 +503,7 @@
     }
 
     function pOfVT(v, t){
-      return (8*t/3)/(v - 1/3) - 3/(v*v);
+      return reducedPressure(v, t);
     }
 
     function pSpin(v){
@@ -469,25 +536,55 @@
     }
 
     function update(t){
-      document.getElementById('tVal').textContent = `t = ${Number(t).toFixed(2)}`;
-      document.getElementById('t').setAttribute('aria-valuenow', String(t));
+      const temperature = Number(t);
+      document.getElementById('tVal').textContent = `t = ${temperature.toFixed(2)}`;
+      temperatureInput.setAttribute('aria-valuenow', String(temperature));
+      temperatureInput.setAttribute('aria-valuetext', `temperatura reduzida ${temperature.toFixed(2).replace('.', ',')}`);
+      presets.forEach((button) => button.setAttribute('aria-pressed', String(Number(button.dataset.temperature) === temperature)));
 
-      const curve = computeCurve(t);
+      const curve = computeCurve(temperature);
       const dLeft = pathFrom(curve.left);
       const dRight = pathFrom(curve.right);
       pathCurve.setAttribute('d', dLeft + ' ' + dRight);
 
       const dSpin = pathFrom(computeSpinodal());
       pathSpin.setAttribute('d', dSpin);
+      pathSpin.style.display = temperature < 1 ? '' : 'none';
 
       cp.setAttribute('cx', sx.x(1));
       cp.setAttribute('cy', sy.x(1));
+
+      const coexistence = maxwellCoexistence(temperature);
+      maxwellLayer.hidden = !coexistence;
+      maxwellLayer.style.display = coexistence ? '' : 'none';
+      if (coexistence) {
+        const xLiquid = sx.x(coexistence.liquid);
+        const xVapor = sx.x(coexistence.vapor);
+        const y = sy.x(coexistence.pressure);
+        maxwellLine.setAttribute('x1', xLiquid);
+        maxwellLine.setAttribute('x2', xVapor);
+        maxwellLine.setAttribute('y1', y);
+        maxwellLine.setAttribute('y2', y);
+        liquidPoint.setAttribute('cx', xLiquid);
+        liquidPoint.setAttribute('cy', y);
+        vaporPoint.setAttribute('cx', xVapor);
+        vaporPoint.setAttribute('cy', y);
+        maxwellReadout.textContent = `Coexistência: pₑq ≈ ${coexistence.pressure.toFixed(3).replace('.', ',')}; v líquido ≈ ${coexistence.liquid.toFixed(3).replace('.', ',')}; v vapor ≈ ${coexistence.vapor.toFixed(3).replace('.', ',')}.`;
+      } else {
+        maxwellReadout.textContent = temperature === 1
+          ? 'No ponto crítico, os dois volumes de coexistência se encontram; não há patamar finito.'
+          : 'Acima da temperatura crítica, não há coexistência líquido-vapor nem patamar de Maxwell.';
+      }
     }
 
     drawAxes();
     update(0.90);
 
-    document.getElementById('t').addEventListener('input', (e)=> update(e.target.value));
+    temperatureInput.addEventListener('input', (e)=> update(e.target.value));
+    presets.forEach((button) => button.addEventListener('click', () => {
+      temperatureInput.value = button.dataset.temperature;
+      update(temperatureInput.value);
+    }));
   </script>
 </body>
 </html>

@@ -570,13 +570,36 @@ async function renderItemContent(pages) {
   return fragments.filter(Boolean).join("\n\n");
 }
 
-function pageTemplate({ id, title, note, content, aiExercise = false }) {
+function pageTemplate({ id, title, note, content, aiExercise = false, includeIntegratedActivity = false }) {
   const aiAssets = aiExercise
     ? `<link rel="stylesheet" href="../../assets/ai-exercises.css">
 <script defer src="../../assets/ai-exercises.js"></script>`
     : "";
   const aiSection = aiExercise
     ? `<section data-termo-ai-exercise data-exercise-theme="purple"></section>`
+    : "";
+  const activityStyle = includeIntegratedActivity
+    ? `<link rel="stylesheet" href="../../assets/vdw-activity.css">`
+    : "";
+  const integratedActivity = includeIntegratedActivity
+    ? `<section class="card vdw-activity" id="atividade-maxwell" aria-labelledby="atividade-maxwell-titulo">
+<div class="card-title green" id="atividade-maxwell-titulo"><i class="fa-solid fa-flask" aria-hidden="true"></i> Atividade · Da isoterma à coexistência</div>
+<div class="body-text">
+<ol class="vdw-activity__steps">
+<li>Antes de mover o controle, preveja como a isoterma muda quando a temperatura reduzida passa de <strong>t &lt; 1</strong> para <strong>t &gt; 1</strong>.</li>
+<li>No simulador, compare <strong>t = 0,90</strong>, <strong>t = 1,00</strong> e <strong>t = 1,10</strong>. Observe o patamar verde apenas no caso subcrítico.</li>
+<li>Volte a esta seção, compare o gráfico com a regra das áreas iguais e resolva a questão abaixo.</li>
+</ol>
+<a class="vdw-activity__link" href="../../simulators/vdw.html">Abrir o simulador de Van der Waals</a>
+<div class="vdw-activity__question">
+<h3>3 · Exercício revisado: interprete o gráfico</h3>
+<p>Para <strong>t = 0,90</strong>, identifique a pressão reduzida de coexistência no patamar horizontal. Por que o líquido e o vapor podem ter volumes molares reduzidos diferentes nessa mesma pressão e temperatura?</p>
+<details><summary>Ver dica</summary><p>Procure as <strong>interseções externas</strong> do patamar com a isoterma: elas definem os volumes das fases líquida e gasosa. O cruzamento central está no ramo instável e não é um volume de fase em equilíbrio.</p></details>
+<details><summary>Ver solução revisada</summary><p>A construção de Maxwell fornece <strong>p<sub>eq</sub> ≈ 0,647</strong> para t = 0,90. As interseções externas ocorrem aproximadamente em <strong>v<sub>ℓ</sub> ≈ 0,603</strong> e <strong>v<sub>g</sub> ≈ 2,349</strong>. A pressão e a temperatura são iguais nas duas fases em coexistência, mas suas densidades e seus volumes molares diferem. A condição ∫<sub>vℓ</sub><sup>vg</sup>[p(v) − p<sub>eq</sub>] dv = 0 iguala as áreas acima e abaixo do patamar e corresponde à igualdade do potencial de Gibbs molar das fases. Durante a mudança da fração de cada fase, o volume molar médio varia, mantendo-se p<sub>eq</sub> constante.</p></details>
+</div>
+<p class="vdw-activity__continuation">A prática gerada por IA abaixo é complementar a esta questão revisada.</p>
+</div>
+</section>`
     : "";
 
   return `<!DOCTYPE html>
@@ -607,6 +630,7 @@ window.MathJax = {
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
 ${aiAssets}
+${activityStyle}
 <link rel="stylesheet" href="../../assets/termo-share.css">
 <script defer src="../../assets/termo-share.js"></script>
 <link rel="stylesheet" href="../../assets/termo-auth.css?v=0625.2">
@@ -644,6 +668,8 @@ Capítulo 4 · Item ${id}
 
 ${content}
 
+${integratedActivity}
+
 ${aiSection}
 
 </div>
@@ -669,8 +695,7 @@ await assertAllSourcesExist();
 
 for (const block of itemBlocks) {
   const content = block.customIntro ? renderQualitativeIntroContent() : await renderItemContent(block.pages);
-  const html = pageTemplate({ ...block, content });
   for (const page of block.pages) {
-    await writePage(page, html);
+    await writePage(page, pageTemplate({ ...block, content, includeIntegratedActivity: page === 13 }));
   }
 }
