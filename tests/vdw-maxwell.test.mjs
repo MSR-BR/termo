@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { maxwellCoexistence, reducedPressure } from "../assets/vdw-maxwell.mjs";
+import "../assets/vdw-maxwell.js";
+
+const { maxwellCoexistence, reducedPressure } = globalThis.TermoVdwMaxwell;
 
 test("o patamar em t = 0,90 reproduz o exemplo canônico do capítulo", () => {
   const result = maxwellCoexistence(0.9);
